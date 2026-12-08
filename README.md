@@ -1,6 +1,6 @@
 # nmfc-freight-class
 
-Estimate US LTL freight class with the NMFC 13-tier density scale. The package includes a TypeScript API and a command-line calculator. It requires Node.js 18 or later and has zero runtime dependencies.
+Estimate US LTL freight class with the NMFC 13-tier density scale. The package includes a TypeScript API, a command-line calculator, and a local MCP server. It requires Node.js 18 or later and has zero runtime dependencies.
 
 ## Install and run
 
@@ -47,6 +47,40 @@ const carton = convertCbmToFreightClass({
 `convertCbmToFreightClass` converts metric dimensions to cubic feet, calculates density, and estimates parcel dimensional (DIM) weight using divisor `139` or `166`. `exceedsParcelLimits` checks 108 inches of length, 165 inches of length plus girth, and 150 lb per piece.
 
 Use `lookupNmfc13Tier(pcf)` or `lookupLegacy11Tier(pcf)` when the density is already known. The same tables are exported as `NMFC_13_TIER_SCALE` and `LEGACY_11_TIER_SCALE`.
+
+## MCP Server (Claude Desktop / Cursor / Codex / Antigravity)
+
+The server runs locally over stdio. It requires no API key or network access at runtime.
+
+Build it from this package directory with `npm install` and `npm run build`. Replace `<package-directory>` with the full path to this directory. If your client cannot find Node.js on its PATH, use the full path to the Node.js executable for `command`. The installed package also exposes the `nmfc-class-mcp` command.
+
+Use this entry in Claude Desktop's `claude_desktop_config.json`, Cursor's `mcp.json`, or Antigravity's `mcp_config.json`.
+
+```json
+{
+  "mcpServers": {
+    "nmfc-freight-class": {
+      "command": "node",
+      "args": ["<package-directory>/bin/nmfc-mcp.mjs"]
+    }
+  }
+}
+```
+
+For Codex, add the following to `config.toml`.
+
+```toml
+[mcp_servers.nmfc-freight-class]
+command = "node"
+args = ["<package-directory>/bin/nmfc-mcp.mjs"]
+```
+
+| Tool | Inputs and result |
+| --- | --- |
+| `calculate_freight_class` | Supply shipment `items` with dimensions and weight. Set `nonStackable` per line to apply the rating height. Returns physical and rated density and freight class. |
+| `lookup_nmfc_density_scale` | Supply `pcf` for a class lookup under both scales. Omit it to return the full 13-tier and legacy tables. |
+| `calculate_linear_feet` | Supply pallet dimensions in inches, `qty`, and `stackable`. Choose straight, turned, or automatic orientation to estimate trailer space and check the 12-foot threshold. |
+| `convert_cbm_to_pcf` | Supply total `cbm` and `weightKg`. Returns cubic feet, pounds, PCF, and estimated freight class. |
 
 ## NMFTA 13-tier density scale
 

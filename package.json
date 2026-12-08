@@ -1,24 +1,28 @@
 {
   "name": "nmfc-freight-class",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Calculate LTL freight class using the 13-tier NMFC density scale (Class 55/50 splits), non-stackable rules, 53' trailer linear feet, and CBM conversion.",
   "license": "MIT",
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {
-    ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" }
+    ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" },
+    "./mcp": { "types": "./dist/mcp.d.ts", "default": "./dist/mcp.js" }
   },
-  "bin": { "nmfc-class": "./bin/nmfc-class.mjs" },
+  "bin": {
+    "nmfc-class": "./bin/nmfc-class.mjs",
+    "nmfc-class-mcp": "./bin/nmfc-mcp.mjs"
+  },
   "files": ["dist", "bin", "README.md", "LICENSE"],
-  "keywords": ["nmfc", "freight-class", "ltl", "logistics", "shipping", "pcf", "density", "linear-feet", "cbm"],
+  "keywords": ["nmfc", "freight-class", "ltl", "logistics", "shipping", "pcf", "density", "linear-feet", "cbm", "mcp", "model-context-protocol"],
   "repository": { "type": "git", "url": "https://github.com/kaihubb/nmfc-freight-class.git" },
   "homepage": "https://palletclass.com",
   "bugs": { "url": "https://github.com/kaihubb/nmfc-freight-class/issues" },
   "engines": { "node": ">=18" },
   "scripts": {
     "build": "tsc -p tsconfig.json",
-    "test": "npm run build && node --test test/nmfc.test.mjs"
+    "test": "npm run build && node --test test/nmfc.test.mjs test/mcp.test.mjs"
   },
-  "devDependencies": { "typescript": "^5.9.3" }
+  "devDependencies": { "@types/node": "^18", "typescript": "^5.9.3" }
 }
