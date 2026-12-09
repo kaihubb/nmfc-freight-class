@@ -82,6 +82,12 @@ args = ["<package-directory>/bin/nmfc-mcp.mjs"]
 | `calculate_linear_feet` | Supply pallet dimensions in inches, `qty`, and `stackable`. Choose straight, turned, or automatic orientation to estimate trailer space and check the 12-foot threshold. |
 | `convert_cbm_to_pcf` | Supply total `cbm` and `weightKg`. Returns cubic feet, pounds, PCF, and estimated freight class. |
 
+### Glama MCP server listing
+
+[![nmfc-freight-class MCP server on Glama](https://glama.ai/mcp/servers/kaihubb/nmfc-freight-class/badge)](https://glama.ai/mcp/servers/kaihubb/nmfc-freight-class)
+
+You can view this server on [Glama](https://glama.ai/mcp/servers/kaihubb/nmfc-freight-class) to browse its four freight tools, check its listing details and quality score, or test MCP servers with [Glama MCP Inspector](https://glama.ai/mcp/inspector) before local installation.
+
 ## NMFTA 13-tier density scale
 
 | Sub | Density (PCF) | Freight class |
